@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local RAG Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <button class="new-chat-btn" onclick="createNewChat()"><span>+</span> New Chat</button>
+    </div>
+    <ul class="history-list" id="historyList"></ul>
+    <div class="settings-area">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <span>Chat Index:</span>
+            <span id="indexStatus" style="font-weight:600;">Checking...</span>
+        </div>
+        <button class="action-btn" style="width:100%" onclick="openUploadModal()">Manage Documents</button>
+    </div>
+</aside>
+
+<main class="main-content">
+    <div class="top-bar">
+        <h2 id="currentChatTitle">New Chat</h2>
+        <button class="action-btn" onclick="window.print()">Print Conversation</button>
+    </div>
+    <div id="chat-container">
+        <div style="text-align:center; color:#9ca3af; margin-top:50px;" id="emptyState">
+            <p>Select a document and ask a question to begin.</p>
+        </div>
+    </div>
+    <div class="input-area">
+        <div class="input-wrapper">
+            <input type="text" id="userInput" placeholder="Ask about your documents..." onkeypress="handleEnter(event)">
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</main>
+
+<div id="uploadModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Document Ingestion</h3>
+            <span class="close-modal" onclick="closeUploadModal()">&times;</span>
+        </div>
+        <div style="margin-bottom:15px;"><input type="file" id="fileInput" multiple accept=".pdf,.png,.jpg,.jpeg"></div>
+        <div style="margin-bottom:15px; font-size:0.9rem;">
+            <label><input type="radio" name="ingestMode" value="append" checked> Append</label>
+            <label style="margin-left:15px;"><input type="radio" name="ingestMode" value="reset"> Overwrite</label>
+        </div>
+        <button class="new-chat-btn" id="doUploadBtn" onclick="uploadFiles()">Process Files</button>
+        <p id="uploadStatus" style="margin-top:10px; font-size:0.85rem; color:#6b7280;"></p>
+        <hr>
+        <button class="action-btn" style="color:red; border-color:#fee2e2; width:100%" onclick="clearDB()">Clear Database</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
